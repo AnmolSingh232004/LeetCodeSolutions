@@ -14,29 +14,21 @@
  * }
  */
 class Solution {
-    List<Integer> list = new ArrayList<>();
-    boolean res = true;
-
-    public boolean checkIncreasing(List<Integer> list) {
-        int var = list.get(0);
-        for (int i=1; i<list.size(); i++) {
-            if (list.get(i) <= list.get(i-1))return false;
-        }
-
-        return true;
-    }
-
     public boolean isValidBST(TreeNode root) {
-        inOrder(root);
-        return checkIncreasing(list);
+        return isValid(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
-    public void inOrder(TreeNode root) {
-        if (root == null)return;
+    public boolean isValid(TreeNode root, long minValue, long maxValue) {
+        if (root == null)return true;
 
-        inOrder(root.left);
-        list.add(root.val);
-        inOrder(root.right);
+        if (root.val <= minValue || root.val >= maxValue)return false;
+
+        boolean leftTrue = isValid(root.left, minValue, root.val);
+        boolean rightTrue = isValid(root.right, root.val, maxValue);
+
+        return leftTrue && rightTrue;
     }
-
 }
+
+// set a range for each node
+// every element left to node smaller ,every to right greater
